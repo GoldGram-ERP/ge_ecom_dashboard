@@ -3,6 +3,11 @@
 // عيار for karat, الاستلام من الفرع for pickup, التوصيل for delivery, إنستاباي, ج.م for EGP.
 
 export const EXACT: Record<string, string> = {
+  // ---- Connect the MCP (/connect)
+  "Connect the GoldGram MCP": "ربط GoldGram MCP",
+  "Claude on this computer asks to work in this dashboard as you. It gets the same rights as your role, for 7 days. Change your password to cut it off.": "يطلب Claude على هذا الجهاز العمل في لوحة التحكم باسمك. يحصل على صلاحيات دورك نفسها لمدة 7 أيام. غيّر كلمة المرور لإيقافه.",
+  "This link is not valid. Start the connection again from Claude.": "هذا الرابط غير صالح. ابدأ الربط من Claude مرة أخرى.",
+  Allow: "سماح",
   // ---- Home and menus screen, picture upload fields
   "Home and menus": "الرئيسية والقوائم",
   "Menu entry": "عنصر القائمة",
