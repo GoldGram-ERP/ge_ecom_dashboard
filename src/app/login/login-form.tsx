@@ -8,7 +8,7 @@ import { TextField } from "@/components/parts";
 import { toast } from "@/components/toast";
 import { api, errorMessage } from "@/lib/api";
 
-export function LoginForm() {
+export function LoginForm({ after = "/" }: { after?: string }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -36,7 +36,7 @@ export function LoginForm() {
       return;
     }
     // The button stays disabled until the dashboard replaces this page.
-    router.replace("/");
+    router.replace(after);
     router.refresh();
   }
 

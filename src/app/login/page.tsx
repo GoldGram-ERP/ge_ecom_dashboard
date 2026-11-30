@@ -5,14 +5,20 @@ import { redirect } from "next/navigation";
 import { Toast } from "@/components/toast";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { hasAdminSession } from "@/lib/api-server";
+import { connectPath, connectRequest } from "@/lib/connect";
+import { firstParam } from "@/lib/query";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "Sign in · GoldGram Admin" };
 
 // The brand on the navy gradient, then one card with the form.
-export default async function LoginPage() {
+export default async function LoginPage(props: PageProps<"/login">) {
+  // From the MCP's /connect link: back there after signing in. Anything else goes home.
+  const raw = await props.searchParams;
+  const ask = connectRequest(firstParam(raw.port), firstParam(raw.state));
+  const after = ask ? connectPath(ask) : "/";
   // Already signed in: there is nothing to do here.
-  if (await hasAdminSession()) redirect("/");
+  if (await hasAdminSession()) redirect(after);
 
   return (
     <div className="grid min-h-svh place-items-center bg-linear-to-br from-primary to-navy-deep p-4">
@@ -28,7 +34,7 @@ export default async function LoginPage() {
             <CardDescription><T>For GoldGram administrators. Customers sign in on the shop.</T></CardDescription>
           </CardHeader>
           <CardContent>
-            <LoginForm />
+            <LoginForm after={after} />
           </CardContent>
         </Card>
       </main>

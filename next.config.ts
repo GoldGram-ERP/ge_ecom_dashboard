@@ -16,7 +16,8 @@ const CSP = [
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  // 127.0.0.1: /connect's Allow ends at the GoldGram MCP's listener on the staff member's own computer.
+  "form-action 'self' http://127.0.0.1:*",
   "frame-ancestors 'none'",
 ].join("; ");
 
