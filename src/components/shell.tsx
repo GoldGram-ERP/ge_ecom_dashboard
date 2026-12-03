@@ -66,6 +66,8 @@ import { Badge } from "@/components/ui/badge";
 import { api, ApiError, errorMessage } from "@/lib/api";
 import { usePermissions } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
+import { LiveAlerts } from "./live-alerts";
+import { RefreshButton } from "./refresh-button";
 import { Toast, toast } from "./toast";
 
 // [group EN, group AR, [[route, label EN, label AR, icon, screen]]]. "Local" holds the outbox, the
@@ -217,6 +219,7 @@ export function Shell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const { can } = usePermissions();
   const [signingOut, setSigningOut] = useState(false);
 
   const inner = INNER.find(([test]) => test.test(pathname));
@@ -259,6 +262,8 @@ export function Shell({
               <span>{MARKET[market][ar ? 1 : 0]}</span>
             </Badge>
           ) : null}
+          <RefreshButton />
+          {can("orders:view") ? <LiveAlerts /> : null}
           <Button variant="outline" size="sm" className="shrink-0 rounded-full" onClick={switchLanguage} aria-label={ar ? "Switch to English" : "التبديل إلى العربية"}>
             <Globe />
             <span><T>{ar ? "EN" : "ع"}</T></span>

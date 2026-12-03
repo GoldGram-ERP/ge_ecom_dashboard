@@ -3,6 +3,13 @@
 // عيار for karat, الاستلام من الفرع for pickup, التوصيل for delivery, إنستاباي, ج.م for EGP.
 
 export const EXACT: Record<string, string> = {
+  // ---- Live alerts and refresh (top bar)
+  "Refreshing…": "جارٍ التحديث…",
+  Alerts: "التنبيهات",
+  "Open order": "فتح الطلب",
+  "Mute alert sound": "كتم صوت التنبيهات",
+  "Turn alert sound on": "تشغيل صوت التنبيهات",
+  "New orders and payment photos show here while the dashboard is open.": "تظهر هنا الطلبات الجديدة وصور الدفع ما دامت لوحة التحكم مفتوحة.",
   // ---- Connect the MCP (/connect)
   "Connect the GoldGram MCP": "ربط GoldGram MCP",
   "Claude on this computer asks to work in this dashboard as you. It gets the same rights as your role, for 7 days. Change your password to cut it off.": "يطلب Claude على هذا الجهاز العمل في لوحة التحكم باسمك. يحصل على صلاحيات دورك نفسها لمدة 7 أيام. غيّر كلمة المرور لإيقافه.",
@@ -1151,6 +1158,11 @@ const MONTHS: Record<string, string> = {
 
 // Sentences with a changing part. The most specific first: the last one catches any "X for Y".
 export const PATTERNS: [RegExp, Make][] = [
+  // Live alerts (lib/live-alerts.ts)
+  [/^New order #(\d+) · (.+) EGP$/, (m) => `طلب جديد #${m[1]} · ${m[2]} ج.م`],
+  [/^Payment photo for order #(\d+)$/, (m) => `صورة دفع للطلب #${m[1]}`],
+  [/^(\d+) payment photos for order #(\d+)$/, (m) => `${m[1]} صور دفع للطلب #${m[2]}`],
+  [/^Alerts \((\d+)\)$/, (m) => `التنبيهات (${m[1]})`],
   // SEO panel
   [/^Delete the redirect from (.+)\?$/, (m) => `حذف التحويل من ${m[1]}؟`],
   [/^Edit alt text of photo (.+)$/, (m) => `تعديل النص البديل للصورة ${m[1]}`],
